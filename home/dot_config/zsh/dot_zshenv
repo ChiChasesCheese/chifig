@@ -3,6 +3,8 @@ if [[ -z "$HOMEBREW_PREFIX" && -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 typeset -U path
-path=("$HOME/.local/bin" $path)
+# mise shims：非交互 shell（Claude Code / ssh / launchd）也拿到 mise 的 node/java/go，而不是 brew 的；
+# 交互 shell 里 mise activate 会把真实安装目录排到更前面
+path=("$HOME/.local/bin" "${XDG_DATA_HOME:-$HOME/.local/share}/mise/shims" $path)
 # OrbStack 的 docker CLI(非交互 shell / launchd 拉起的脚本也要能找到)
 [[ -d "$HOME/.orbstack/bin" ]] && path+=("$HOME/.orbstack/bin")

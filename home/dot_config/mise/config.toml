@@ -1,6 +1,13 @@
-# 全局运行时（项目内 mise.toml / .node-version 会覆盖）
+# 全局运行时（项目内 mise.toml / .node-version / .java-version 会覆盖）
+# Python 不走 mise：解释器与 venv 归 uv 管（见 run_onchange_after_20-mise.sh）
 [tools]
 node = "lts"
+pnpm = "latest"
+bun = "latest"
+java = "temurin-25"   # 当前 LTS；项目要别的版本就在项目里 `mise use java@temurin-21`
+go = "latest"
+rust = "stable"       # mise 调 rustup，工具链在 ~/.rustup、~/.cargo
+ruff = "latest"
 
 [settings]
-idiomatic_version_file_enable_tools = ["node"]
+idiomatic_version_file_enable_tools = ["node", "java"]
