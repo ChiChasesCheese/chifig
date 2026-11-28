@@ -2,3 +2,6 @@
 ccstatusline
 claude-auto-retry
 repomix
+typescript
+tsx
+codebase-memory-mcp

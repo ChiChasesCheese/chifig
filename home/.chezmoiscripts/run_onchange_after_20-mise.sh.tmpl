@@ -10,8 +10,10 @@ echo "==> chifig: mise install"
 mise install --yes
 
 if command -v uv >/dev/null 2>&1; then
-  echo "==> chifig: uv python install 3.12"
-  uv python install 3.12 --default --preview-features python-install-default
+  # 3.14 做默认 python3；3.12 留给还没升级的老项目（项目自己用 .python-version 锁版本）
+  echo "==> chifig: uv python install 3.14 (default) 3.12"
+  uv python install 3.12
+  uv python install 3.14 --default --preview-features python-install-default
 fi
 
 echo "==> chifig: npm globals"

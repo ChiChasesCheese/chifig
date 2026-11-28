@@ -34,6 +34,15 @@ setup_file() {
   [[ "$output" == *"$DEST/home/.orbstack/bin"* ]]
 }
 
+@test "non-interactive zsh puts mise shims ahead of brew" {
+  run env -i HOME="$DEST/home" PATH="/usr/bin:/bin" zsh -c 'print -l $path'
+  echo "$output"
+  shims_line=$(printf '%s\n' "$output" | grep -n "^$DEST/home/.local/share/mise/shims$" | cut -d: -f1)
+  [ -n "$shims_line" ]
+  brew_line=$(printf '%s\n' "$output" | grep -n '^/opt/homebrew/bin$' | cut -d: -f1)
+  [ -z "$brew_line" ] || [ "$shims_line" -lt "$brew_line" ]
+}
+
 @test "interactive zsh starts cleanly in temp HOME" {
   run env -i HOME="$DEST/home" ZDOTDIR="$DEST/home/.config/zsh" PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
       TERM=xterm-256color LANG=en_US.UTF-8 XDG_CACHE_HOME="$BATS_FILE_TMPDIR/cache" \
